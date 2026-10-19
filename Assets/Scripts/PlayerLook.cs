@@ -26,8 +26,8 @@ public class PlayerLook : MonoBehaviour
         transform.Rotate(Vector3.up * mouseX);
     }
     
-    void OnLook(InputValue lookValue)
+    void OnLook(InputAction.CallbackContext context)
     {
-        lookInput = lookValue.Get<Vector2>();
+        lookInput = context.ReadValue<Vector2>();
     }
 }

@@ -22,7 +22,7 @@ public class PlayerLook : MonoBehaviour
         rotX -= mouseY;
         rotX = Mathf.Clamp(rotX, -90f, 90f);
         
-        Camera.main.transform.localRotation = Quaternion.Euler(0f, rotX, 0f);
+        Camera.main.transform.localRotation = Quaternion.Euler(rotX, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
     }
     

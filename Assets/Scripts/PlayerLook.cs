@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerLook : MonoBehaviour
 {
-    private float mouseSensitivity = 400f;
+    private float mouseSensitivity = 50f;
     private float rotX = 0f;
     
     private Vector2 lookInput;

@@ -9,7 +9,7 @@ public class Look : MonoBehaviour
     private Vector2 delta;
 
     private float rotX;
-    private const float MouseSensitivity = 1f;
+    private const float MouseSensitivity = 2f;
     
     void Start()
     {
@@ -20,14 +20,14 @@ public class Look : MonoBehaviour
     void Update()
     {
         delta = lookAction.action.ReadValue<Vector2>();
-
+        
         float mouseX = delta.x * MouseSensitivity;
         float mouseY = delta.y * MouseSensitivity;
         
-        rotX = Mathf.Clamp(rotX - mouseY, -90f, 90f);
+        rotX = Mathf.Clamp(rotX - mouseY, -90, 90);
         
         cameraTransform.localRotation = Quaternion.Euler(rotX, 0, 0);
-        cameraTransform.Rotate(Vector3.up * mouseX);
+        transform.Rotate(Vector3.up * mouseX);
     }
     
     void OnEnable() => lookAction.action.Enable();

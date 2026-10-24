@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-abstract class Item : ScriptableObject
+abstract class Item : MonoBehaviour
 {
     protected Image Image;
     protected string Name;

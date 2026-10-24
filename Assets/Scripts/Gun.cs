@@ -7,6 +7,7 @@ public class Gun : MonoBehaviour
     private Coroutine reloadCoroutine;
     
     private bool isReloading;
+    private bool isShooting;
     private int spentAmmo;
     
     protected int ReserveAmmo;
@@ -18,32 +19,38 @@ public class Gun : MonoBehaviour
 
     private IEnumerator OnShoot()
     {
+        if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo) yield break;
         if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) StartReloadCoroutine();
-        if (CurrentAmmo <= 0 && ReserveAmmo <= 0) yield break;
-        
-        yield return new WaitForSeconds(FireRate);
-        
-        CurrentAmmo--;
-        spentAmmo++;
-        
-        HUD.OnShoot(CurrentAmmo);
+        if (CurrentAmmo > 0 && isReloading) CancelReload();
 
-        if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit))
+        isShooting = true;
+
+        while (CurrentAmmo > 0)
         {
-            Debug.Log("Hit " + hit.transform.name);
+            if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) StartReloadCoroutine();
+            
+            yield return new WaitForSeconds(FireRate);
+        
+            CurrentAmmo--;
+            spentAmmo++;
+        
+            HUD.OnShoot(CurrentAmmo);
         }
     }
 
     private IEnumerator OnReload()
     {
         if (ReserveAmmo <= 0 || isReloading) yield break;
+        
         isReloading = true;
+        isShooting = false;
         
         int ammoToReload = math.min(spentAmmo, ReserveAmmo);
         yield return new WaitForSeconds(ReloadTime);
         
         CurrentAmmo += ammoToReload;
         ReserveAmmo -= ammoToReload;
+        spentAmmo = 0;
         
         HUD.OnReload(CurrentAmmo, ReserveAmmo);
 
@@ -55,6 +62,7 @@ public class Gun : MonoBehaviour
     private void CancelReload()
     {
         isReloading = false;
+        isShooting = true;
         StopCoroutine(reloadCoroutine);
     }
 
@@ -66,5 +74,17 @@ public class Gun : MonoBehaviour
     private void Aim()
     {
         
+    }
+
+    private void OnShootEnded()
+    {
+        isShooting = false;
+    }
+
+    private void Update()
+    {
+        if(!isShooting) return;
+        
+        IEnumerator enumerator = OnShoot();
     }
 }

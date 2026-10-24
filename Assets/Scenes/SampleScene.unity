@@ -396,8 +396,8 @@ GameObject:
   - component: {fileID: 736772063}
   - component: {fileID: 736772062}
   - component: {fileID: 736772061}
-  - component: {fileID: 736772066}
   - component: {fileID: 736772067}
+  - component: {fileID: 736772069}
   - component: {fileID: 736772068}
   m_Layer: 0
   m_Name: Capsule
@@ -530,23 +530,6 @@ Transform:
   - {fileID: 1702326403}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &736772066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 736772060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf50c6ee112f5435e8e041e3e2c4e0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Movement
-  moveAction: {fileID: 5176478414123334998, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 64
-  bottom: {fileID: 1702326403}
 --- !u!114 &736772067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,10 +569,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 736772060}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13dd819d3789449029ccd8b6a9e53530, type: 3}
+  m_Script: {fileID: 11500000, guid: e9d24afe8b7444eebdceb37cd7a2f1aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MouseScript
-  mouseAction: {fileID: -180368882261960631, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::Look
+  lookAction: {fileID: -180368882261960631, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
+  cameraTransform: {fileID: 330585546}
+--- !u!114 &736772069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736772060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb21e06ba7854504b8d9c97a6847d574, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  moveAction: {fileID: 5176478414123334998, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

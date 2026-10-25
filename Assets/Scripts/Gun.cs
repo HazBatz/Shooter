@@ -20,15 +20,17 @@ public class Gun : MonoBehaviour
     private IEnumerator OnShoot()
     {
         if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo) yield break;
-        if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) StartReloadCoroutine();
+        if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) OnReload();
         if (isReloading) CancelReload();
 
         isShooting = true;
 
         while (isShooting)
         {
-            if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) StartReloadCoroutine();
-            if (isReloading) {while (isReloading) { yield return new WaitForSeconds(Time.deltaTime); }}
+            if (isReloading && CurrentAmmo <= 0) {while (isReloading) { yield return new WaitForSeconds(Time.deltaTime); }}
+            if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo) yield break;
+            if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
+            if (CurrentAmmo > 0 && isReloading) CancelReload();
             
             yield return new WaitForSeconds(FireRate);
         
@@ -36,13 +38,13 @@ public class Gun : MonoBehaviour
             spentAmmo++;
         
             HUD.OnShoot(CurrentAmmo);
+            
+            if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
         }
     }
 
-    private IEnumerator OnReload()
+    private IEnumerator ReloadCoroutine()
     {
-        if (ReserveAmmo <= 0 || isReloading) yield break;
-        
         isReloading = true;
         
         int ammoToReload = math.min(spentAmmo, ReserveAmmo);
@@ -56,11 +58,19 @@ public class Gun : MonoBehaviour
 
         isReloading = false;
     }
-    
-    private void StartReloadCoroutine() => reloadCoroutine = StartCoroutine(OnReload());
+
+    private void OnReload()
+    {
+        if (isReloading || ReserveAmmo <= 0) return;
+        reloadCoroutine = StartCoroutine(ReloadCoroutine());
+        
+        Debug.Log("Reload");
+    }
 
     private void CancelReload()
     {
+        Debug.Log("Cancel reload");
+        
         isReloading = false;
         isShooting = true;
         StopCoroutine(reloadCoroutine);

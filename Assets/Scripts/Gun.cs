@@ -21,13 +21,14 @@ public class Gun : MonoBehaviour
     {
         if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo) yield break;
         if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) StartReloadCoroutine();
-        if (CurrentAmmo > 0 && isReloading) CancelReload();
+        if (isReloading) CancelReload();
 
         isShooting = true;
 
-        while (CurrentAmmo > 0)
+        while (isShooting)
         {
             if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) StartReloadCoroutine();
+            if (isReloading) {while (isReloading) { yield return new WaitForSeconds(Time.deltaTime); }}
             
             yield return new WaitForSeconds(FireRate);
         
@@ -43,7 +44,6 @@ public class Gun : MonoBehaviour
         if (ReserveAmmo <= 0 || isReloading) yield break;
         
         isReloading = true;
-        isShooting = false;
         
         int ammoToReload = math.min(spentAmmo, ReserveAmmo);
         yield return new WaitForSeconds(ReloadTime);
@@ -76,15 +76,5 @@ public class Gun : MonoBehaviour
         
     }
 
-    private void OnShootEnded()
-    {
-        isShooting = false;
-    }
-
-    private void Update()
-    {
-        if(!isShooting) return;
-        
-        IEnumerator enumerator = OnShoot();
-    }
+    private void OnShootEnded() => isShooting = false;
 }

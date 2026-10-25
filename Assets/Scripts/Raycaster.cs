@@ -1,0 +1,12 @@
+using UnityEngine;
+
+public class Raycaster : MonoBehaviour
+{
+    public static void Raycast()
+    {
+        RaycastHit hit;
+        
+        bool hasHit = Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit);
+        if (!hasHit) return;
+    }
+}

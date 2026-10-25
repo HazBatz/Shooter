@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] InputActionReference moveAction;
+    [SerializeField] InputActionAsset actions;
     
     private Rigidbody rb;
     private CapsuleCollider cc;
@@ -19,6 +20,11 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         cc = GetComponent<CapsuleCollider>();
+
+        foreach (InputAction action in actions)
+        {
+            action.Enable();
+        }
     }
     
     void Update()

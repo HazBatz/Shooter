@@ -1,9 +1,11 @@
 using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Gun : MonoBehaviour
 {
+    [SerializeField] InputActionAsset actions;
     private Coroutine reloadCoroutine;
     
     private bool isReloading;
@@ -16,6 +18,14 @@ public class Gun : MonoBehaviour
     protected int MaxAmmo;
     
     protected float FireRate;
+
+    void Start()
+    {
+        foreach (InputAction action in actions)
+        {
+            action.Enable();
+        }
+    }
 
     private IEnumerator OnShoot()
     {
@@ -38,6 +48,7 @@ public class Gun : MonoBehaviour
             spentAmmo++;
         
             HUD.OnShoot(CurrentAmmo);
+            Raycaster.Raycast();
             
             if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
         }

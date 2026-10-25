@@ -63,14 +63,10 @@ public class Gun : MonoBehaviour
     {
         if (isReloading || ReserveAmmo <= 0) return;
         reloadCoroutine = StartCoroutine(ReloadCoroutine());
-        
-        Debug.Log("Reload");
     }
 
     private void CancelReload()
     {
-        Debug.Log("Cancel reload");
-        
         isReloading = false;
         isShooting = true;
         StopCoroutine(reloadCoroutine);

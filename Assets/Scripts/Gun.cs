@@ -19,11 +19,8 @@ public class Gun : Item
     protected int MaxAmmo;
     
     protected float FireRate;
-
-    protected Gun(Image image, string name, string description) : base(image, name, description)
-    {
-        
-    }
+    
+    protected Gun() {}
 
     void Start()
     {
@@ -87,11 +84,6 @@ public class Gun : Item
         isReloading = false;
         isShooting = true;
         StopCoroutine(reloadCoroutine);
-    }
-
-    private void View()
-    {
-        
     }
 
     private void Aim()

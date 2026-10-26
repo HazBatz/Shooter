@@ -7,10 +7,11 @@ public abstract class Item : MonoBehaviour
     protected string Name;
     protected string Description;
 
-    protected Item(Image image, string name, string description)
+    protected AudioClip EquipSound;
+    protected AudioClip ViewSound;
+
+    private void View()
     {
-        Image = image;
-        Name = name;
-        Description = description;
+        
     }
 }

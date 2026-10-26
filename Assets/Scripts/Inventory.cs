@@ -2,20 +2,20 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    private string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
-    private Item[] items {get; set;}
+    private static string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
+    private Item[] Items {get; set;}
     private int CurrentSlot {get; set;}
 
     void Start()
     {
-        items = new Item[categories.Length];
+        Items = new Item[categories.Length];
     }
 
-    public Item IncrementSlot() => items[CurrentSlot++];
-    public Item DecrementSlot() => items[CurrentSlot--];
+    public Item IncrementSlot() => Items[CurrentSlot++];
+    public Item DecrementSlot() => Items[CurrentSlot--];
 
-    private Item OnFirst() => items[CurrentSlot = 0];
-    private Item OnSecond() => items[CurrentSlot = 1];
-    private Item OnThird() => items[CurrentSlot = 2];
-    private Item OnFourth() => items[CurrentSlot = 3];
+    private Item OnFirst() => Items[CurrentSlot = 0];
+    private Item OnSecond() => Items[CurrentSlot = 1];
+    private Item OnThird() => Items[CurrentSlot = 2];
+    private Item OnFourth() => Items[CurrentSlot = 3];
 }

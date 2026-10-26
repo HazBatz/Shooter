@@ -1,15 +1,29 @@
-using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    private string[] inventory;
-    private string currentItem;
+    [SerializeField] InputActionReference scroll;
     
-    void Equip(string item)
+    private Inventory inventory;
+
+    void Start()
     {
-        if (!inventory.Contains(item)) return;
-        
-        currentItem = item;
+        inventory = gameObject.AddComponent<Inventory>();
+    }
+
+    void OnScroll()
+    {
+        Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
+
+        switch (scrollDir.y)
+        {
+            case < 0:
+                inventory.IncrementSlot();
+                break;
+            case > 0:
+                inventory.DecrementSlot();
+                break;
+        }
     }
 }

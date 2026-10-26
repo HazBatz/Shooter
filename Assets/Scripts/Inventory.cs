@@ -5,14 +5,30 @@ public class Inventory : MonoBehaviour
     private static string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
     private Item[] Items {get; set;}
     private int CurrentSlot {get; set;}
+    
+    private const int MaxSlot = 3;
+    private const int MinSlot = 0;
 
     void Start()
     {
         Items = new Item[categories.Length];
     }
 
-    public Item IncrementSlot() => Items[CurrentSlot++];
-    public Item DecrementSlot() => Items[CurrentSlot--];
+    public Item IncrementSlot()
+    {
+        CurrentSlot++;
+
+        if (CurrentSlot > MaxSlot) CurrentSlot = MinSlot;
+        return Items[CurrentSlot];
+    }
+
+    public Item DecrementSlot()
+    {
+        CurrentSlot--;
+
+        if (CurrentSlot < MinSlot) CurrentSlot = MaxSlot;
+        return Items[CurrentSlot];
+    }
 
     private Item OnFirst() => Items[CurrentSlot = 0];
     private Item OnSecond() => Items[CurrentSlot = 1];

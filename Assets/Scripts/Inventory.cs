@@ -3,29 +3,14 @@ using UnityEngine;
 public class Inventory : MonoBehaviour
 {
     private string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
-    private string[] items;
+    private Item[] items {get; set;}
     private int CurrentSlot {get; set;}
 
-    private void IncrementSlot() => CurrentSlot += 1;
-    private void DecrementSlot() => CurrentSlot -= 1;
+    private Item IncrementSlot() => items[CurrentSlot++];
+    private Item DecrementSlot() => items[CurrentSlot--];
 
-    private void OnFirstSlot()
-    {
-        CurrentSlot = 1;
-    }
-
-    private void OnSecondSlot()
-    {
-        CurrentSlot = 2;
-    }
-
-    private void OnThirdSlot()
-    {
-        
-    }
-
-    private void OnFourthSlot()
-    {
-        
-    }
+    private Item OnFirstSlot() => items[CurrentSlot = 0];
+    private Item OnSecondSlot() => items[CurrentSlot = 1];
+    private Item OnThirdSlot() => items[CurrentSlot = 2];
+    private Item OnFourthSlot() => items[CurrentSlot = 3];
 }

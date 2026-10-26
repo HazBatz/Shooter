@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
 
         foreach (InputAction action in actions)
         {
+            Debug.Log(action.name);
             action.Enable();
         }
     }

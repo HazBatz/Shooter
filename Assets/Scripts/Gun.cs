@@ -1,12 +1,9 @@
 using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class Gun : Item
 {
-    [SerializeField] InputActionAsset actions;
     private Coroutine reloadCoroutine;
     
     private bool isReloading;
@@ -22,17 +19,9 @@ public class Gun : Item
     
     protected Gun() {}
 
-    void Start()
-    {
-        foreach (InputAction action in actions)
-        {
-            action.Enable();
-        }
-    }
-
     private IEnumerator OnShoot()
     {
-        if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo) yield break;
+        if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo || Constants.controls.IsSpamming(FireRate)) yield break;
         if (CurrentAmmo <= 0 && ReserveAmmo > 0 && !isReloading) OnReload();
         if (isReloading) CancelReload();
 
@@ -55,6 +44,8 @@ public class Gun : Item
             
             if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
         }
+        
+        Constants.controls.Update();
     }
 
     private IEnumerator ReloadCoroutine()

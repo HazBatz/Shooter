@@ -20,7 +20,7 @@ public class Gun : Item
     
     protected float FireRate;
 
-    protected Gun()
+    protected Gun(Image image, string name, string description) : base(image, name, description)
     {
         
     }

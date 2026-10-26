@@ -1,6 +1,6 @@
 public class XM4 : Gun
 {
-    private XM4()
+    private XM4() : base(TODO, TODO, TODO)
     {
         ReserveAmmo = 60;
         CurrentAmmo = 30;

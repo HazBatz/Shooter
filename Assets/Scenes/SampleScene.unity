@@ -558,7 +558,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: OnFoot
+  m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &736772068
@@ -588,6 +588,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveAction: {fileID: 5176478414123334998, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
+  actions: {fileID: -944628639613478452, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
 --- !u!114 &736772070
 MonoBehaviour:
   m_ObjectHideFlags: 0

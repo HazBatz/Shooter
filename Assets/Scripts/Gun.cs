@@ -2,8 +2,9 @@ using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
-public class Gun : MonoBehaviour
+public class Gun : Item
 {
     [SerializeField] InputActionAsset actions;
     private Coroutine reloadCoroutine;
@@ -18,6 +19,11 @@ public class Gun : MonoBehaviour
     protected int MaxAmmo;
     
     protected float FireRate;
+
+    protected Gun()
+    {
+        
+    }
 
     void Start()
     {

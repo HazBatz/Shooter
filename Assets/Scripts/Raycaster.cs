@@ -8,5 +8,7 @@ public class Raycaster : MonoBehaviour
         
         bool hasHit = Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit);
         if (!hasHit) return;
+
+        if (!hit.transform.gameObject.CompareTag("Player")) return;
     }
 }

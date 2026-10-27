@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public abstract class Item : MonoBehaviour
 {
+    public string Name1 => Name;
+
     protected Image Image;
     protected string Name;
     protected string Description;

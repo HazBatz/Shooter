@@ -30,7 +30,12 @@ public class Inventory : MonoBehaviour
         return Items[CurrentSlot];
     }
 
-    private Item OnFirst() => Items[CurrentSlot = 0];
+    private void OnFirst()
+    {
+        Item item = Items[CurrentSlot = 0];
+        HUD.OnEquip(item.name);
+    }
+    
     private Item OnSecond() => Items[CurrentSlot = 1];
     private Item OnThird() => Items[CurrentSlot = 2];
     private Item OnFourth() => Items[CurrentSlot = 3];

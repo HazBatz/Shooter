@@ -30,7 +30,7 @@ public class Gun : Item
         while (isShooting)
         {
             if (isReloading && CurrentAmmo <= 0) {while (isReloading) { yield return new WaitForSeconds(Time.deltaTime); }}
-            if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo || Constants.controls.IsSpamming(FireRate)) yield break;
+            if (CurrentAmmo <= 0 && isReloading || CurrentAmmo <= 0 && ReserveAmmo <= 0 || CurrentAmmo > MaxAmmo) yield break;
             if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
             if (CurrentAmmo > 0 && isReloading) CancelReload();
             

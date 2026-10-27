@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 736772069}
   - component: {fileID: 736772068}
   - component: {fileID: 736772070}
+  - component: {fileID: 736772071}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Player
@@ -601,6 +602,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c047ef9d7a6a45eba4d7f9b8d0013153, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XM4
+--- !u!114 &736772071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736772060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 554020df6e6249958bce2b338b129020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  scroll: {fileID: -5682616561916875781, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

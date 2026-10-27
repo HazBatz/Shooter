@@ -9,5 +9,7 @@ public class XM4 : Gun
         ReloadTime = 3;
         MaxAmmo = 30;
         FireRate = 0.15f;
+        
+        Name = "XM4";
     }
 }

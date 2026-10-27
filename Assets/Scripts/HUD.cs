@@ -17,4 +17,10 @@ public class HUD : MonoBehaviour
         current.text = currentAmmo.ToString();
         reserve.text = reserveAmmo.ToString();
     }
+
+    public static void OnEquip(string name)
+    {
+        TextMeshProUGUI item = GameObject.Find("Item").GetComponent<TextMeshProUGUI>();
+        item.text = name;
+    }
 }

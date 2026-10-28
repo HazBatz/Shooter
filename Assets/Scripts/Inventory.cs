@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class Inventory : MonoBehaviour
 {
+    [SerializeField] InputActionReference scroll;
+    
     private readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
     private readonly ArrayList _categories;
     private Item[] Items {get; set;}
@@ -18,7 +20,22 @@ public class Inventory : MonoBehaviour
         Items = new Item[_categories.Count];
     }
 
-    public Item IncrementSlot()
+    void OnScroll()
+    {
+        Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
+
+        switch (scrollDir.y)
+        {
+            case < 0:
+                IncrementSlot();
+                break;
+            case > 0:
+                DecrementSlot();
+                break;
+        }
+    }
+
+    private Item IncrementSlot()
     {
         CurrentSlot++;
 
@@ -26,7 +43,7 @@ public class Inventory : MonoBehaviour
         return Items[CurrentSlot];
     }
 
-    public Item DecrementSlot()
+    private Item DecrementSlot()
     {
         CurrentSlot--;
 

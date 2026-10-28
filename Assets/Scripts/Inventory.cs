@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Inventory : MonoBehaviour
 {
@@ -13,8 +14,8 @@ public class Inventory : MonoBehaviour
 
     void Start()
     {
-        Items = new Item[_categories.Count];
         foreach (string category in categories) {_categories.Add(category);}
+        Items = new Item[_categories.Count];
     }
 
     public Item IncrementSlot()
@@ -33,18 +34,9 @@ public class Inventory : MonoBehaviour
         return Items[CurrentSlot];
     }
 
-    private void OnFirst()
+    private void OnEquip(InputAction.CallbackContext context)
     {
-        Item item = Items[CurrentSlot = 0];
-        HUD.OnEquip(item.Name1);
+        InputControl control = context.control;
+        Debug.Log(control.name);
     }
-
-    private void OnEquip(Item item)
-    {
-        CurrentSlot = _categories.IndexOf(item.Name1);
-    }
-    
-    private Item OnSecond() => Items[CurrentSlot = 1];
-    private Item OnThird() => Items[CurrentSlot = 2];
-    private Item OnFourth() => Items[CurrentSlot = 3];
 }

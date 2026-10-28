@@ -452,36 +452,9 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""Fourth"",
+                    ""name"": ""Equip"",
                     ""type"": ""Button"",
-                    ""id"": ""425c1e28-d651-477a-8534-7ef0d9f2c367"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Second"",
-                    ""type"": ""Button"",
-                    ""id"": ""e8f54d9e-a8aa-4d1b-9773-9ddb100a2ebe"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""First"",
-                    ""type"": ""Button"",
-                    ""id"": ""2e3ff4e4-24e8-4fbc-91d7-692d5cfd8f13"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Third"",
-                    ""type"": ""Button"",
-                    ""id"": ""7a2ae57d-e9e8-45ca-bd4c-0cd7293ea1da"",
+                    ""id"": ""dcf87709-78ab-427b-bcee-c8237c6bb6c5"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -502,45 +475,45 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""1c610d24-c86f-4abf-a0db-d98fc29e0238"",
-                    ""path"": ""<Keyboard>/4"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Fourth"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""a7f05eb3-7dcf-4475-b646-5a8bbca24e91"",
-                    ""path"": ""<Keyboard>/2"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Second"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""66170749-1124-43bb-ae6a-47762462fe9c"",
+                    ""id"": ""fd7abb65-0499-463d-9088-c207dae0f0d3"",
                     ""path"": ""<Keyboard>/1"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""First"",
+                    ""action"": ""Equip"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""59ad3869-8ef7-4bf5-9786-99525c413599"",
+                    ""id"": ""ebd339e4-f120-42d6-a0a7-fbf5a6b01545"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Equip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""72e37329-b101-4b34-9a78-687bf8121b68"",
                     ""path"": ""<Keyboard>/3"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Third"",
+                    ""action"": ""Equip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b3b64de3-3413-4f5e-a78d-20ad55c9f58b"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Equip"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -565,10 +538,7 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
         // Inventory
         m_Inventory = asset.FindActionMap("Inventory", throwIfNotFound: true);
         m_Inventory_Scroll = m_Inventory.FindAction("Scroll", throwIfNotFound: true);
-        m_Inventory_Fourth = m_Inventory.FindAction("Fourth", throwIfNotFound: true);
-        m_Inventory_Second = m_Inventory.FindAction("Second", throwIfNotFound: true);
-        m_Inventory_First = m_Inventory.FindAction("First", throwIfNotFound: true);
-        m_Inventory_Third = m_Inventory.FindAction("Third", throwIfNotFound: true);
+        m_Inventory_Equip = m_Inventory.FindAction("Equip", throwIfNotFound: true);
     }
 
     ~@PlayerActions()
@@ -921,10 +891,7 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Inventory;
     private List<IInventoryActions> m_InventoryActionsCallbackInterfaces = new List<IInventoryActions>();
     private readonly InputAction m_Inventory_Scroll;
-    private readonly InputAction m_Inventory_Fourth;
-    private readonly InputAction m_Inventory_Second;
-    private readonly InputAction m_Inventory_First;
-    private readonly InputAction m_Inventory_Third;
+    private readonly InputAction m_Inventory_Equip;
     /// <summary>
     /// Provides access to input actions defined in input action map "Inventory".
     /// </summary>
@@ -941,21 +908,9 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Scroll => m_Wrapper.m_Inventory_Scroll;
         /// <summary>
-        /// Provides access to the underlying input action "Inventory/Fourth".
+        /// Provides access to the underlying input action "Inventory/Equip".
         /// </summary>
-        public InputAction @Fourth => m_Wrapper.m_Inventory_Fourth;
-        /// <summary>
-        /// Provides access to the underlying input action "Inventory/Second".
-        /// </summary>
-        public InputAction @Second => m_Wrapper.m_Inventory_Second;
-        /// <summary>
-        /// Provides access to the underlying input action "Inventory/First".
-        /// </summary>
-        public InputAction @First => m_Wrapper.m_Inventory_First;
-        /// <summary>
-        /// Provides access to the underlying input action "Inventory/Third".
-        /// </summary>
-        public InputAction @Third => m_Wrapper.m_Inventory_Third;
+        public InputAction @Equip => m_Wrapper.m_Inventory_Equip;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -985,18 +940,9 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
             @Scroll.started += instance.OnScroll;
             @Scroll.performed += instance.OnScroll;
             @Scroll.canceled += instance.OnScroll;
-            @Fourth.started += instance.OnFourth;
-            @Fourth.performed += instance.OnFourth;
-            @Fourth.canceled += instance.OnFourth;
-            @Second.started += instance.OnSecond;
-            @Second.performed += instance.OnSecond;
-            @Second.canceled += instance.OnSecond;
-            @First.started += instance.OnFirst;
-            @First.performed += instance.OnFirst;
-            @First.canceled += instance.OnFirst;
-            @Third.started += instance.OnThird;
-            @Third.performed += instance.OnThird;
-            @Third.canceled += instance.OnThird;
+            @Equip.started += instance.OnEquip;
+            @Equip.performed += instance.OnEquip;
+            @Equip.canceled += instance.OnEquip;
         }
 
         /// <summary>
@@ -1011,18 +957,9 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
             @Scroll.started -= instance.OnScroll;
             @Scroll.performed -= instance.OnScroll;
             @Scroll.canceled -= instance.OnScroll;
-            @Fourth.started -= instance.OnFourth;
-            @Fourth.performed -= instance.OnFourth;
-            @Fourth.canceled -= instance.OnFourth;
-            @Second.started -= instance.OnSecond;
-            @Second.performed -= instance.OnSecond;
-            @Second.canceled -= instance.OnSecond;
-            @First.started -= instance.OnFirst;
-            @First.performed -= instance.OnFirst;
-            @First.canceled -= instance.OnFirst;
-            @Third.started -= instance.OnThird;
-            @Third.performed -= instance.OnThird;
-            @Third.canceled -= instance.OnThird;
+            @Equip.started -= instance.OnEquip;
+            @Equip.performed -= instance.OnEquip;
+            @Equip.canceled -= instance.OnEquip;
         }
 
         /// <summary>
@@ -1150,32 +1087,11 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnScroll(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Fourth" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Equip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnFourth(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Second" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnSecond(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "First" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnFirst(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Third" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnThird(InputAction.CallbackContext context);
+        void OnEquip(InputAction.CallbackContext context);
     }
 }

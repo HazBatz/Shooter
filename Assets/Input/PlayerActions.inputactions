@@ -366,36 +366,9 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Fourth",
+                    "name": "Equip",
                     "type": "Button",
-                    "id": "425c1e28-d651-477a-8534-7ef0d9f2c367",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Second",
-                    "type": "Button",
-                    "id": "e8f54d9e-a8aa-4d1b-9773-9ddb100a2ebe",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "First",
-                    "type": "Button",
-                    "id": "2e3ff4e4-24e8-4fbc-91d7-692d5cfd8f13",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Third",
-                    "type": "Button",
-                    "id": "7a2ae57d-e9e8-45ca-bd4c-0cd7293ea1da",
+                    "id": "dcf87709-78ab-427b-bcee-c8237c6bb6c5",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -416,45 +389,45 @@
                 },
                 {
                     "name": "",
-                    "id": "1c610d24-c86f-4abf-a0db-d98fc29e0238",
-                    "path": "<Keyboard>/4",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Fourth",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a7f05eb3-7dcf-4475-b646-5a8bbca24e91",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Second",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "66170749-1124-43bb-ae6a-47762462fe9c",
+                    "id": "fd7abb65-0499-463d-9088-c207dae0f0d3",
                     "path": "<Keyboard>/1",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "First",
+                    "action": "Equip",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "59ad3869-8ef7-4bf5-9786-99525c413599",
+                    "id": "ebd339e4-f120-42d6-a0a7-fbf5a6b01545",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Equip",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "72e37329-b101-4b34-9a78-687bf8121b68",
                     "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Third",
+                    "action": "Equip",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b3b64de3-3413-4f5e-a78d-20ad55c9f58b",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Equip",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -1,8 +1,11 @@
 using UnityEngine;
 
-public class Controls
+namespace Game
 {
-    private float last = float.NegativeInfinity;
-    public bool IsSpamming(float fireRate) => Time.time - last < fireRate;
-    public void Update() => last = Time.time;
+    public class Controls
+    {
+        private float last = float.NegativeInfinity;
+        public bool IsSpamming(float fireRate) => Time.time - last < fireRate;
+        public void Update() => last = Time.time;
+    }
 }

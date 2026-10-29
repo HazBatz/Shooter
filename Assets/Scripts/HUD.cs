@@ -1,26 +1,29 @@
 using TMPro;
 using UnityEngine;
 
-public class HUD : MonoBehaviour
+namespace Game
 {
-    public static void OnShoot(int ammo)
+    public class HUD : MonoBehaviour
     {
-        TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
-        current.text = ammo.ToString();
-    }
+        public static void OnShoot(int ammo)
+        {
+            TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
+            current.text = ammo.ToString();
+        }
 
-    public static void OnReload(int currentAmmo, int reserveAmmo)
-    {
-        TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
-        TextMeshProUGUI reserve = GameObject.Find("Reserve").GetComponent<TextMeshProUGUI>();
+        public static void OnReload(int currentAmmo, int reserveAmmo)
+        {
+            TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI reserve = GameObject.Find("Reserve").GetComponent<TextMeshProUGUI>();
         
-        current.text = currentAmmo.ToString();
-        reserve.text = reserveAmmo.ToString();
-    }
+            current.text = currentAmmo.ToString();
+            reserve.text = reserveAmmo.ToString();
+        }
 
-    public static void OnEquip(string name)
-    {
-        TextMeshProUGUI item = GameObject.Find("Item").GetComponent<TextMeshProUGUI>();
-        item.text = name;
+        public static void OnEquip(string name)
+        {
+            TextMeshProUGUI item = GameObject.Find("Item").GetComponent<TextMeshProUGUI>();
+            item.text = name;
+        }
     }
 }

@@ -1,20 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public abstract class Item : MonoBehaviour
+namespace Game
 {
-    public string Name1 => Name;
-
-    protected Image Image;
-    protected string Name;
-    protected string Description;
-
-    protected AudioClip EquipSound;
-    protected AudioClip ViewSound;
-    protected Viewmodel viewmodel;
-
-    private void OnView()
+    public abstract class Item : MonoBehaviour
     {
+        public string Name1 => Name;
+
+        protected Image Image;
+        protected string Name;
+        protected string Description;
+
+        protected AudioClip EquipSound;
+        protected AudioClip ViewSound;
+        protected Viewmodel viewmodel;
+
+        private void OnView()
+        {
         
+        }
     }
 }

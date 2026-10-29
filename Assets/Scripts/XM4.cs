@@ -1,15 +1,18 @@
 using UnityEngine.UI;
 
-public class XM4 : Gun
+namespace Game
 {
-    private XM4()
+    public class XM4 : Gun
     {
-        ReserveAmmo = 60;
-        CurrentAmmo = 30;
-        ReloadTime = 3;
-        MaxAmmo = 30;
-        FireRate = 0.15f;
+        private XM4()
+        {
+            ReserveAmmo = 60;
+            CurrentAmmo = 30;
+            ReloadTime = 3;
+            MaxAmmo = 30;
+            FireRate = 0.15f;
         
-        Name = "XM4";
+            Name = "XM4";
+        }
     }
 }

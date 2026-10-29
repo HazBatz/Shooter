@@ -1,4 +1,7 @@
-public static class Constants
+namespace Game
 {
-    public static readonly Controls controls = new Controls();
+    public static class Constants
+    {
+        public static readonly Controls controls = new Controls();
+    }
 }

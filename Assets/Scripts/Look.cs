@@ -1,33 +1,36 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Look : MonoBehaviour
+namespace Game
 {
-    [SerializeField] InputActionReference lookAction;
-    [SerializeField] Transform cameraTransform;
-    
-    private readonly float mouseSensitivity = 4f;
-    private const float MinXRotation = -90f;
-    private const float MaxXRotation = 90f;
-    
-    private float rotX;
-    private Vector2 lookInput;
-
-    void Start()
+    public class Look : MonoBehaviour
     {
-        Cursor.lockState = CursorLockMode.Locked;
-    }
+        [SerializeField] InputActionReference lookAction;
+        [SerializeField] Transform cameraTransform;
+    
+        private readonly float mouseSensitivity = 4f;
+        private const float MinXRotation = -90f;
+        private const float MaxXRotation = 90f;
+    
+        private float rotX;
+        private Vector2 lookInput;
 
-    void Update()
-    {
-        lookInput = lookAction.action.ReadValue<Vector2>();
+        void Start()
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
 
-        float mouseX = lookInput.x * mouseSensitivity;
-        float mouseY = lookInput.y * mouseSensitivity;
+        void Update()
+        {
+            lookInput = lookAction.action.ReadValue<Vector2>();
+
+            float mouseX = lookInput.x * mouseSensitivity;
+            float mouseY = lookInput.y * mouseSensitivity;
         
-        rotX = Mathf.Clamp(rotX - mouseY, MinXRotation, MaxXRotation);
-        cameraTransform.localRotation = Quaternion.Euler(rotX, 0, 0);
+            rotX = Mathf.Clamp(rotX - mouseY, MinXRotation, MaxXRotation);
+            cameraTransform.localRotation = Quaternion.Euler(rotX, 0, 0);
         
-        transform.Rotate(Vector3.up * mouseX);
+            transform.Rotate(Vector3.up * mouseX);
+        }
     }
 }

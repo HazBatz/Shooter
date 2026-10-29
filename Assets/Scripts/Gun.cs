@@ -2,7 +2,9 @@ using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 
-public class Gun : Item
+namespace Game
+{
+    public class Gun : Item
 {
     private Coroutine reloadCoroutine;
     private GameObject aimPart;
@@ -85,4 +87,5 @@ public class Gun : Item
     }
 
     private void OnShootEnded() => isShooting = false;
+}
 }

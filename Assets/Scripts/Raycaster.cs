@@ -1,14 +1,17 @@
 using UnityEngine;
 
-public class Raycaster : MonoBehaviour
+namespace Game
 {
-    public static void Raycast()
+    public class Raycaster : MonoBehaviour
     {
-        RaycastHit hit;
+        public static void Raycast()
+        {
+            RaycastHit hit;
         
-        bool hasHit = Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit);
-        if (!hasHit) return;
+            bool hasHit = Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit);
+            if (!hasHit) return;
 
-        if (!hit.transform.gameObject.CompareTag("Player")) return;
+            if (!hit.transform.gameObject.CompareTag("Player")) return;
+        }
     }
 }

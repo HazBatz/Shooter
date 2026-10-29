@@ -2,58 +2,61 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Inventory : MonoBehaviour
+namespace Game
 {
-    [SerializeField] InputActionReference scroll;
-    
-    private readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
-    private readonly ArrayList _categories;
-    private Item[] Items {get; set;}
-    private int CurrentSlot {get; set;}
-    
-    private const int MaxSlot = 3;
-    private const int MinSlot = 0;
-
-    void Start()
+    public class Inventory : MonoBehaviour
     {
-        foreach (string category in categories) {_categories.Add(category);}
-        Items = new Item[_categories.Count];
-    }
+        [SerializeField] InputActionReference scroll;
+    
+        private readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
+        private readonly ArrayList _categories;
+        private Item[] Items {get; set;}
+        private int CurrentSlot {get; set;}
+    
+        private const int MaxSlot = 3;
+        private const int MinSlot = 0;
 
-    void OnScroll()
-    {
-        Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
-
-        switch (scrollDir.y)
+        void Start()
         {
-            case < 0:
-                IncrementSlot();
-                break;
-            case > 0:
-                DecrementSlot();
-                break;
+            foreach (string category in categories) {_categories.Add(category);}
+            Items = new Item[_categories.Count];
         }
-    }
 
-    private Item IncrementSlot()
-    {
-        CurrentSlot++;
+        void OnScroll()
+        {
+            Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
 
-        if (CurrentSlot > MaxSlot) CurrentSlot = MinSlot;
-        return Items[CurrentSlot];
-    }
+            switch (scrollDir.y)
+            {
+                case < 0:
+                    IncrementSlot();
+                    break;
+                case > 0:
+                    DecrementSlot();
+                    break;
+            }
+        }
 
-    private Item DecrementSlot()
-    {
-        CurrentSlot--;
+        private Item IncrementSlot()
+        {
+            CurrentSlot++;
 
-        if (CurrentSlot < MinSlot) CurrentSlot = MaxSlot;
-        return Items[CurrentSlot];
-    }
+            if (CurrentSlot > MaxSlot) CurrentSlot = MinSlot;
+            return Items[CurrentSlot];
+        }
 
-    private void OnEquip(InputAction.CallbackContext context)
-    {
-        InputControl control = context.control;
-        Debug.Log(control.name);
+        private Item DecrementSlot()
+        {
+            CurrentSlot--;
+
+            if (CurrentSlot < MinSlot) CurrentSlot = MaxSlot;
+            return Items[CurrentSlot];
+        }
+
+        private void OnEquip(InputAction.CallbackContext context)
+        {
+            InputControl control = context.control;
+            Debug.Log(control.name);
+        }
     }
 }

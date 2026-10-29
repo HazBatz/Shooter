@@ -1,3 +1,4 @@
+using Items;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -22,6 +23,9 @@ namespace Game
         {
             foreach (string category in categories) {_categories.Add(category);}
             Items = new Item[_categories.Count];
+
+            Items[0] = new XM4();
+            Items[2] = new Sword();
         }
 
         void OnScroll()
@@ -58,7 +62,9 @@ namespace Game
         void OnEquip()
         {
             var control = playerInput.actions["Equip"].activeControl;
-            CurrentSlot = Int32.Parse(control.name);
+            CurrentSlot = Int32.Parse(control.name) - 1;
+
+            Item item = Items[CurrentSlot];
         }
     }
 }

@@ -1,10 +1,11 @@
+using Game;
 using UnityEngine.UI;
 
-namespace Game
+namespace Items
 {
     public class XM4 : Gun
     {
-        private XM4()
+        public XM4()
         {
             ReserveAmmo = 60;
             CurrentAmmo = 30;

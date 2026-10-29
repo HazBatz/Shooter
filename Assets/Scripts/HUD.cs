@@ -20,10 +20,24 @@ namespace Game
             reserve.text = reserveAmmo.ToString();
         }
 
-        public static void OnEquip(string name)
+        public static void OnEquip(string name, bool isGun, int currentAmmo, int? reserveAmmo)
         {
             TextMeshProUGUI item = GameObject.Find("Item").GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI reserve = GameObject.Find("Reserve").GetComponent<TextMeshProUGUI>();
+            
             item.text = name;
+
+            if (isGun)
+            {
+                current.text = currentAmmo.ToString();
+                reserve.text = reserveAmmo.ToString();
+            }
+            else
+            {
+                current.enabled = false;
+                reserve.enabled = false;
+            }
         }
     }
 }

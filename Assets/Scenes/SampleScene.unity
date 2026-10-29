@@ -611,11 +611,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 736772060}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 554020df6e6249958bce2b338b129020, type: 3}
+  m_Script: {fileID: 11500000, guid: ed7e0a2e2855494293e7269e64f6920e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Inventory
   scroll: {fileID: 3509821473048092099, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
-  inventory: {fileID: 0}
+  playerInput: {fileID: 736772067}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

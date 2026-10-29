@@ -5,9 +5,12 @@ using UnityEngine;
 public class Gun : Item
 {
     private Coroutine reloadCoroutine;
+    private GameObject aimPart;
     
     private bool isReloading;
     private bool isShooting;
+    private bool isAiming;
+    
     private int spentAmmo;
     
     protected int ReserveAmmo;
@@ -76,9 +79,9 @@ public class Gun : Item
         StopCoroutine(reloadCoroutine);
     }
 
-    private void Aim()
+    private void OnAim()
     {
-        
+        isAiming = !isAiming;
     }
 
     private void OnShootEnded() => isShooting = false;

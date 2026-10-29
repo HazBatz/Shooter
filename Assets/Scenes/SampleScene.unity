@@ -614,7 +614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 554020df6e6249958bce2b338b129020, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  scroll: {fileID: -5682616561916875781, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
+  scroll: {fileID: 3509821473048092099, guid: 7322942af5d9447cf8b282ba4e253507, type: 3}
+  inventory: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

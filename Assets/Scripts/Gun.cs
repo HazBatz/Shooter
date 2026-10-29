@@ -7,7 +7,6 @@ namespace Game
     public class Gun : Item
 {
     private Coroutine reloadCoroutine;
-    private GameObject aimPart;
     
     private bool isReloading;
     private bool isShooting;

@@ -9,7 +9,7 @@ namespace Game
         [SerializeField] InputActionReference scroll;
     
         private readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
-        private readonly ArrayList _categories;
+        private readonly ArrayList _categories = new ArrayList();
         private Item[] Items {get; set;}
         private int CurrentSlot {get; set;}
     

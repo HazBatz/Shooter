@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +8,7 @@ namespace Game
     public class Inventory : MonoBehaviour
     {
         [SerializeField] InputActionReference scroll;
+        [SerializeField] PlayerInput playerInput;
     
         private readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
         private readonly ArrayList _categories = new ArrayList();
@@ -53,10 +55,10 @@ namespace Game
             return Items[CurrentSlot];
         }
 
-        private void OnEquip(InputAction.CallbackContext context)
+        void OnEquip()
         {
-            InputControl control = context.control;
-            Debug.Log(control.name);
+            var control = playerInput.actions["Equip"].activeControl;
+            CurrentSlot = Int32.Parse(control.name);
         }
     }
 }

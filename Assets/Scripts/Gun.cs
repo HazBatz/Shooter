@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game
 {
     public class Gun : Item
-{
+    {
     private Coroutine reloadCoroutine;
     
     private bool isReloading;
@@ -86,5 +86,5 @@ namespace Game
     }
 
     private void OnShootEnded() => isShooting = false;
-}
+    }
 }

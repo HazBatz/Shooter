@@ -13,7 +13,7 @@ public abstract class Item : MonoBehaviour
     protected AudioClip ViewSound;
     protected Viewmodel viewmodel;
 
-    private void View()
+    private void OnView()
     {
         
     }

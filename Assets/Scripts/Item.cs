@@ -13,11 +13,11 @@ namespace Game
 
         protected AudioClip EquipSound;
         protected AudioClip ViewSound;
-        protected Viewmodel viewmodel;
+        protected Viewmodel Viewmodel;
 
         private void OnView()
         {
-        
+            
         }
     }
 }

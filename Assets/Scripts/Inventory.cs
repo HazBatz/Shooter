@@ -4,7 +4,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Game
+namespace Shooter.Scripts
 {
     public class Inventory : MonoBehaviour
     {

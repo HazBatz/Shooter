@@ -2,7 +2,7 @@ using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace Game
+namespace Shooter.Scripts
 {
     public class Gun : Item
     {

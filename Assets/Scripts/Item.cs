@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game
+namespace Shooter.Scripts
 {
     public abstract class Item : MonoBehaviour
     {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Game
+namespace Shooter.Scripts
 {
     public class Look : MonoBehaviour
     {

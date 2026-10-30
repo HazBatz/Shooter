@@ -1,4 +1,4 @@
-using Game;
+using Shooter.Scripts;
 using UnityEngine.UI;
 
 namespace Items

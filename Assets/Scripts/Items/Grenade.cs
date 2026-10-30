@@ -1,4 +1,4 @@
-using Game;
+using Shooter.Scripts;
 
 public class Grenade : Item
 {

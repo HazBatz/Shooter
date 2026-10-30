@@ -1,6 +1,7 @@
 using Items;
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,6 +27,7 @@ namespace Game
 
             Items[0] = new XM4();
             Items[2] = new Sword();
+            Items[3] = new Grenade();
         }
 
         void OnScroll()
@@ -42,6 +44,15 @@ namespace Game
                     break;
             }
         }
+        
+        void OnEquip()
+        {
+            var control = playerInput.actions["Equip"].activeControl;
+            CurrentSlot = Int32.Parse(control.name) - 1;
+
+            Item item = Items[CurrentSlot];
+            HUD.OnEquip(item.Name1, item.IsGun1);
+        }
 
         private Item IncrementSlot()
         {
@@ -57,14 +68,6 @@ namespace Game
 
             if (CurrentSlot < MinSlot) CurrentSlot = MaxSlot;
             return Items[CurrentSlot];
-        }
-
-        void OnEquip()
-        {
-            var control = playerInput.actions["Equip"].activeControl;
-            CurrentSlot = Int32.Parse(control.name) - 1;
-
-            Item item = Items[CurrentSlot];
         }
     }
 }

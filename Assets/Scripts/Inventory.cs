@@ -47,6 +47,8 @@ namespace Shooter.Scripts
         void OnEquip()
         {
             var control = playerInput.actions["Equip"].activeControl;
+            if (CurrentSlot == Int32.Parse(control.name) - 1) return;
+            
             CurrentSlot = Int32.Parse(control.name) - 1;
 
             Item item = Items[CurrentSlot];

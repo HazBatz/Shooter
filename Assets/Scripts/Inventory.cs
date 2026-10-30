@@ -11,8 +11,8 @@ namespace Shooter.Scripts
         [SerializeField] InputActionReference scroll;
         [SerializeField] PlayerInput playerInput;
     
-        private readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
-        private readonly ArrayList _categories = new ArrayList();
+        private static readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
+        private static readonly ArrayList _categories = new ArrayList();
         private Item[] Items {get; set;}
         private int CurrentSlot {get; set;}
     
@@ -32,16 +32,9 @@ namespace Shooter.Scripts
         void OnScroll()
         {
             Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
-
-            switch (scrollDir.y)
-            {
-                case < 0:
-                    IncrementSlot();
-                    break;
-                case > 0:
-                    DecrementSlot();
-                    break;
-            }
+            
+            Item item = scrollDir.y > 0 ? IncrementSlot() : DecrementSlot();
+            HUD.OnEquip(item.Name1, item.IsGun1);
         }
         
         void OnEquip()

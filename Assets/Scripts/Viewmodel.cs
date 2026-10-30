@@ -5,6 +5,7 @@ namespace Shooter.Scripts
     public class Viewmodel : ScriptableObject
     {
         private GameObject aimPart;
+        private Animator animator;
     
         public void Aim(bool isAiming)
         {
@@ -13,7 +14,7 @@ namespace Shooter.Scripts
 
         public void View()
         {
-        
+            
         }
     }
 }

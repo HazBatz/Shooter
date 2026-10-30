@@ -1,5 +1,4 @@
 using Shooter.Scripts;
-using UnityEngine.UI;
 
 namespace Items
 {
@@ -12,7 +11,8 @@ namespace Items
             ReloadTime = 3;
             MaxAmmo = 30;
             FireRate = 0.15f;
-        
+
+            IsGun = true;
             Name = "XM4";
         }
     }

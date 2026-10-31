@@ -1,5 +1,6 @@
 using System.Collections;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Shooter.Scripts
@@ -20,7 +21,12 @@ namespace Shooter.Scripts
     protected int MaxAmmo;
     
     protected float FireRate;
-    
+
+    void Start()
+    {
+        Viewmodel = this.AddComponent<Viewmodel>();
+    }
+
     protected Gun() {}
 
     private IEnumerator OnShoot()

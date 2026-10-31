@@ -427,6 +427,17 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""69ed1b8d-5d52-4c7d-831a-7c992b41dd37"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Aim"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""72d074f1-1fe3-4efb-881c-3d61f42fb8d8"",
                     ""path"": ""<Keyboard>/v"",
                     ""interactions"": """",

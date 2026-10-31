@@ -17,10 +17,5 @@ namespace Shooter.Scripts
         protected AudioClip EquipSound;
         protected AudioClip ViewSound;
         protected Viewmodel Viewmodel;
-
-        private void OnView()
-        {
-            
-        }
     }
 }

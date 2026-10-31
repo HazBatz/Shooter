@@ -2,17 +2,17 @@ using UnityEngine;
 
 namespace Shooter.Scripts
 {
-    public class Viewmodel : ScriptableObject
+    public class Viewmodel : MonoBehaviour
     {
         private GameObject aimPart;
         private Animator animator;
     
-        public void Aim(bool isAiming)
+        private void OnAim()
         {
             Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, aimPart.transform.position, 0.5f * Time.deltaTime);
         }
 
-        public void View()
+        private void OnView()
         {
             
         }

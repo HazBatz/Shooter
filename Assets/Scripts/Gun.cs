@@ -18,6 +18,8 @@ namespace Shooter.Scripts
         protected int CurrentAmmo;
         protected int ReloadTime;
         protected int MaxAmmo;
+        protected int damage;
+        protected int headshot;
     
         protected float FireRate;
 
@@ -50,7 +52,7 @@ namespace Shooter.Scripts
             
                 Constants.controls.Update();
                 HUD.OnShoot(CurrentAmmo);
-                Raycaster.Raycast();
+                Raycaster.Raycast(damage);
             
                 if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
             }

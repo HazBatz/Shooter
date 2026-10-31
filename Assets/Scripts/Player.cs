@@ -20,6 +20,8 @@ namespace Shooter.Scripts
         
         private int health = MaxHealth;
         private bool isCrouching;
+        
+        public int Health => health;
 
         void Start()
         {

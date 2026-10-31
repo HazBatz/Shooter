@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace Shooter.Scripts
 {
-    public class Raycaster : MonoBehaviour
+    public class Raycaster
     {
-        public static void Raycast()
+        public static void Raycast(int damage)
         {
             RaycastHit hit;
         

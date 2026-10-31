@@ -12,6 +12,7 @@ namespace Shooter.Scripts
             if (!hasHit) return;
 
             if (!hit.transform.gameObject.CompareTag("Player")) return;
+            Player player = hit.transform.gameObject.GetComponent<Player>();
         }
     }
 }

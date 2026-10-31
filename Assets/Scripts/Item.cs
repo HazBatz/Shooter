@@ -17,5 +17,10 @@ namespace Shooter.Scripts
         protected AudioClip EquipSound;
         protected AudioClip ViewSound;
         protected Viewmodel Viewmodel;
+
+        void Start()
+        {
+            Viewmodel = gameObject.AddComponent<Viewmodel>();
+        }
     }
 }

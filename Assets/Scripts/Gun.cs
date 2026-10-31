@@ -23,11 +23,6 @@ namespace Shooter.Scripts
     
         protected float FireRate;
 
-        void Start()
-        {
-            Viewmodel = gameObject.AddComponent<Viewmodel>();
-        }
-
         protected Gun() {}
 
         private IEnumerator OnShoot()

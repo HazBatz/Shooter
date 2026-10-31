@@ -13,6 +13,8 @@ namespace Shooter.Scripts
 
             if (!hit.transform.gameObject.CompareTag("Player")) return;
             Player player = hit.transform.gameObject.GetComponent<Player>();
+            
+            player.TakeDamage(damage);
         }
     }
 }

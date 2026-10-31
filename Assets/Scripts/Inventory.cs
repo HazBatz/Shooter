@@ -1,6 +1,8 @@
-using Items;
 using System;
 using System.Collections;
+using Items.Melee;
+using Items.Primary;
+using Items.Utility;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

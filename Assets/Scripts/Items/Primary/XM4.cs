@@ -1,6 +1,6 @@
 using Shooter.Scripts;
 
-namespace Items
+namespace Items.Primary
 {
     public class XM4 : Gun
     {

@@ -24,7 +24,7 @@ namespace Shooter.Scripts
 
     void Start()
     {
-        Viewmodel = this.AddComponent<Viewmodel>();
+        Viewmodel = gameObject.AddComponent<Viewmodel>();
     }
 
     protected Gun() {}

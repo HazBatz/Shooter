@@ -30,7 +30,7 @@ namespace Shooter.Scripts
 
             if (isGun)
             {
-                current.text = reserveAmmo.ToString();
+                current.text = currentAmmo.ToString();
                 reserve.text = reserveAmmo.ToString();
             }
             else

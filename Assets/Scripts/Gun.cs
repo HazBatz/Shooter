@@ -82,11 +82,6 @@ namespace Shooter.Scripts
             StopCoroutine(reloadCoroutine);
         }
 
-        private void OnAim()
-        {
-            isAiming = !isAiming;
-        }
-
         private void OnShootEnded() => isShooting = false;
     }
 }

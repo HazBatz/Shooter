@@ -3,6 +3,7 @@ using System.Collections;
 using Items.Melee;
 using Items.Primary;
 using Items.Utility;
+using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -36,7 +37,17 @@ namespace Shooter.Scripts
             Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
             
             Item item = scrollDir.y > 0 ? IncrementSlot() : DecrementSlot();
-            HUD.OnEquip(item.Name1, item.IsGun1);
+
+            if (item.IsGun1)
+            {
+                Gun g = (Gun) item;
+                Debug.Log(g.CurrentAmmo1);
+                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo1, g.ReserveAmmo1);
+            }
+            else
+            {
+                HUD.OnEquip(item.Name1, item.IsGun1);
+            }
         }
         
         void OnEquip()
@@ -47,7 +58,17 @@ namespace Shooter.Scripts
             CurrentSlot = Int32.Parse(control.name) - 1;
 
             Item item = Items[CurrentSlot];
-            HUD.OnEquip(item.Name1, item.IsGun1);
+            
+            if (item.IsGun1)
+            {
+                Gun g = (Gun) item;
+                Debug.Log(g.CurrentAmmo1);
+                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo1, g.ReserveAmmo1);
+            }
+            else
+            {
+                HUD.OnEquip(item.Name1, item.IsGun1);
+            }
         }
 
         private Item IncrementSlot()

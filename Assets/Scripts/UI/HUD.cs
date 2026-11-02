@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Shooter.Scripts
+namespace UI
 {
     public class HUD : MonoBehaviour
     {
@@ -23,21 +23,38 @@ namespace Shooter.Scripts
         public static void OnEquip(string name, bool isGun, int currentAmmo = 0, int reserveAmmo = 0)
         {
             TextMeshProUGUI item = GameObject.Find("Item").GetComponent<TextMeshProUGUI>();
+            item.text = name;
+
+            switch (isGun)
+            {
+                case true:
+                    EnableAmmoUI(currentAmmo, reserveAmmo);
+                    break;
+                case false:
+                    DisableAmmoUI();
+                    break;
+            }
+        }
+
+        private static void EnableAmmoUI(int currentAmmo, int reserveAmmo)
+        {
             TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
             TextMeshProUGUI reserve = GameObject.Find("Reserve").GetComponent<TextMeshProUGUI>();
             
-            item.text = name;
+            current.enabled = true;
+            reserve.enabled = true;
 
-            if (isGun)
-            {
-                current.text = currentAmmo.ToString();
-                reserve.text = reserveAmmo.ToString();
-            }
-            else
-            {
-                current.enabled = false;
-                reserve.enabled = false;
-            }
+            current.text = currentAmmo.ToString();
+            reserve.text = reserveAmmo.ToString();
+        }
+
+        private static void DisableAmmoUI()
+        {
+            TextMeshProUGUI current = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI reserve = GameObject.Find("Reserve").GetComponent<TextMeshProUGUI>();
+            
+            current.enabled = false;
+            reserve.enabled = false;
         }
     }
 }

@@ -15,8 +15,8 @@ namespace Items.Primary
             IsGun = true;
             Name = "XM4";
 
-            damage = 20;
-            headshot = 40;
+            Damage = 20;
+            Headshot = 40;
         }
     }
 }

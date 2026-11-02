@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using UI;
 
 namespace Shooter.Scripts
 {
@@ -17,11 +18,14 @@ namespace Shooter.Scripts
         protected int ReserveAmmo;
         protected int CurrentAmmo;
         protected int ReloadTime;
+        protected int Headshot;
         protected int MaxAmmo;
-        protected int damage;
-        protected int headshot;
+        protected int Damage;
     
         protected float FireRate;
+        
+        public int CurrentAmmo1 => CurrentAmmo;
+        public int ReserveAmmo1 => ReserveAmmo;
 
         protected Gun() {}
 
@@ -47,7 +51,7 @@ namespace Shooter.Scripts
             
                 Constants.controls.Update();
                 HUD.OnShoot(CurrentAmmo);
-                Raycaster.Raycast(damage);
+                Raycaster.Raycast(Damage);
             
                 if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
             }

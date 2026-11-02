@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Shooter.Scripts
 {
-    public class Raycaster
+    public static class Raycaster
     {
         public static void Raycast(int damage)
         {
@@ -12,6 +12,9 @@ namespace Shooter.Scripts
             if (!hasHit) return;
 
             if (!hit.transform.gameObject.CompareTag("Player")) return;
+            
+            Debug.Log(hit.transform.name);
+            
             Player player = hit.transform.gameObject.GetComponent<Player>();
             
             player.TakeDamage(damage);

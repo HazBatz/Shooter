@@ -17,8 +17,6 @@ namespace Shooter.Scripts
     
         private static readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
         private static readonly ArrayList _categories = new ArrayList();
-
-        private Dictionary<int, int[]> inventoryData = new Dictionary<int, int[]>();
         
         private Item[] Items {get; set;}
         private int CurrentSlot {get; set;}
@@ -56,8 +54,6 @@ namespace Shooter.Scripts
             {
                 Debug.Log(g.CurrentAmmo);
                 HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo1);
-
-                inventoryData[CurrentSlot] = new []{g.CurrentAmmo, g.ReserveAmmo1};
             }
             else
             {

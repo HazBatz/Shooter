@@ -8,24 +8,23 @@ namespace Shooter.Scripts
     public class Gun : Item
     {
         private Coroutine reloadCoroutine;
-    
+
         private bool isReloading;
         private bool isShooting;
         private bool isAiming;
-    
+
         private int spentAmmo;
-    
+
         protected int ReserveAmmo;
-        protected int CurrentAmmo;
         protected int ReloadTime;
         protected int Headshot;
         protected int MaxAmmo;
         protected int Damage;
-    
+
         protected float FireRate;
-        
-        public int CurrentAmmo1 => CurrentAmmo;
+
         public int ReserveAmmo1 => ReserveAmmo;
+        public int CurrentAmmo {get; protected set;}
 
         protected Gun() {}
 

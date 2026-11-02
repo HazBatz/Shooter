@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Items.Melee;
 using Items.Primary;
 using Items.Utility;
@@ -16,11 +17,16 @@ namespace Shooter.Scripts
     
         private static readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
         private static readonly ArrayList _categories = new ArrayList();
+
+        private Dictionary<int, int[]> inventoryData = new Dictionary<int, int[]>();
+        
         private Item[] Items {get; set;}
         private int CurrentSlot {get; set;}
     
         private const int MaxSlot = 3;
         private const int MinSlot = 0;
+        
+        private Item CurrentItem => Items[CurrentSlot];
 
         void Start()
         {
@@ -35,18 +41,27 @@ namespace Shooter.Scripts
         void OnScroll()
         {
             Vector2 scrollDir = scroll.action.ReadValue<Vector2>();
-            
-            Item item = scrollDir.y > 0 ? IncrementSlot() : DecrementSlot();
 
-            if (item.IsGun1)
+            switch (scrollDir.y)
             {
-                Gun g = (Gun) item;
-                Debug.Log(g.CurrentAmmo1);
-                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo1, g.ReserveAmmo1);
+                case > 0:
+                    IncrementSlot();
+                    break;
+                case < 0:
+                    DecrementSlot();
+                    break;
+            }
+
+            if (CurrentItem is Gun g)
+            {
+                Debug.Log(g.CurrentAmmo);
+                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo1);
+
+                inventoryData[CurrentSlot] = new []{g.CurrentAmmo, g.ReserveAmmo1};
             }
             else
             {
-                HUD.OnEquip(item.Name1, item.IsGun1);
+                HUD.OnEquip(CurrentItem.Name1, CurrentItem.IsGun1);
             }
         }
         
@@ -56,35 +71,27 @@ namespace Shooter.Scripts
             if (CurrentSlot == Int32.Parse(control.name) - 1) return;
             
             CurrentSlot = Int32.Parse(control.name) - 1;
-
-            Item item = Items[CurrentSlot];
             
-            if (item.IsGun1)
+            if (CurrentItem is Gun g)
             {
-                Gun g = (Gun) item;
-                Debug.Log(g.CurrentAmmo1);
-                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo1, g.ReserveAmmo1);
+                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo1);
             }
             else
             {
-                HUD.OnEquip(item.Name1, item.IsGun1);
+                HUD.OnEquip(CurrentItem.Name1, CurrentItem.IsGun1);
             }
         }
 
-        private Item IncrementSlot()
+        private void IncrementSlot()
         {
             CurrentSlot++;
-
             if (CurrentSlot > MaxSlot) CurrentSlot = MinSlot;
-            return Items[CurrentSlot];
         }
 
-        private Item DecrementSlot()
+        private void DecrementSlot()
         {
             CurrentSlot--;
-
             if (CurrentSlot < MinSlot) CurrentSlot = MaxSlot;
-            return Items[CurrentSlot];
         }
     }
 }

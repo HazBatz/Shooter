@@ -14,6 +14,10 @@ namespace Shooter.Scripts
     {
         [SerializeField] InputActionReference scroll;
         [SerializeField] PlayerInput playerInput;
+        
+        [SerializeField] XM4 xm4;
+        [SerializeField] Sword sword;
+        [SerializeField] Grenade grenade;
     
         private static readonly string[] categories = {"Primary", "Secondary", "Melee", "Utility"};
         private static readonly ArrayList _categories = new ArrayList();
@@ -31,9 +35,9 @@ namespace Shooter.Scripts
             foreach (string category in categories) {_categories.Add(category);}
             Items = new Item[_categories.Count];
 
-            Items[0] = new XM4();
-            Items[2] = new Sword();
-            Items[3] = new Grenade();
+            Items[0] = xm4;
+            Items[2] = sword;
+            Items[3] = grenade;
         }
 
         void OnScroll()
@@ -71,6 +75,7 @@ namespace Shooter.Scripts
             if (CurrentItem is Gun g)
             {
                 HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo1);
+                Debug.Log(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(g));
             }
             else
             {

@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using Items.Melee;
 using Items.Primary;
 using Items.Utility;

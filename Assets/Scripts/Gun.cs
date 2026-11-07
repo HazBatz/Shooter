@@ -8,6 +8,7 @@ namespace Shooter.Scripts
     public class Gun : Item
     {
         private Coroutine reloadCoroutine;
+        private Coroutine[] coroutines;
 
         private bool isReloading;
         private bool isShooting;
@@ -26,6 +27,8 @@ namespace Shooter.Scripts
         public int ReserveAmmo1 => ReserveAmmo;
         public int CurrentAmmo {get; protected set;}
 
+        private float lastTime = float.NegativeInfinity;
+        
         protected Gun() {}
 
         private IEnumerator OnShoot()
@@ -48,12 +51,17 @@ namespace Shooter.Scripts
                 CurrentAmmo--;
                 spentAmmo++;
             
-                Constants.controls.Update();
                 HUD.OnShoot(CurrentAmmo);
                 Raycaster.Raycast(Damage);
             
+                if (Time.time - lastTime < FireRate) {lastTime = Time.time; yield break;};
                 if (CurrentAmmo <= 0 && ReserveAmmo > 0) OnReload();
+                
+                lastTime = Time.time;
             }
+            
+            if (Time.time - lastTime < FireRate) {lastTime = Time.time; yield break;};
+            lastTime = Time.time;
         }
 
         private IEnumerator ReloadCoroutine()

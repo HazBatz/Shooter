@@ -24,16 +24,8 @@ namespace UI
         {
             TextMeshProUGUI item = GameObject.Find("Item").GetComponent<TextMeshProUGUI>();
             item.text = name;
-
-            switch (isGun)
-            {
-                case true:
-                    EnableAmmoUI(currentAmmo, reserveAmmo);
-                    break;
-                case false:
-                    DisableAmmoUI();
-                    break;
-            }
+            
+            if (isGun) {EnableAmmoUI(currentAmmo, reserveAmmo);} else {DisableAmmoUI();}
         }
 
         private static void EnableAmmoUI(int currentAmmo, int reserveAmmo)

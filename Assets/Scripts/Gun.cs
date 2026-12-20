@@ -15,18 +15,17 @@ namespace Shooter.Scripts
         private bool isAiming;
 
         private int spentAmmo;
-
-        protected int ReserveAmmo;
+        
         protected int ReloadTime;
         protected int Headshot;
         protected int MaxAmmo;
         protected int Damage;
 
         protected float FireRate;
-
-        public int ReserveAmmo1 => ReserveAmmo;
+        
         public int CurrentAmmo {get; protected set;}
-
+        public int ReserveAmmo {get; protected set;}
+        
         private float lastTime = float.NegativeInfinity;
         
         protected Gun() {}

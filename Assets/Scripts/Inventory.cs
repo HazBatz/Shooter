@@ -55,7 +55,7 @@ namespace Shooter.Scripts
 
             if (CurrentItem is Gun g)
             {
-                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo1);
+                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo);
             }
             else
             {
@@ -72,7 +72,7 @@ namespace Shooter.Scripts
             
             if (CurrentItem is Gun g)
             {
-                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo1);
+                HUD.OnEquip(g.Name1, g.IsGun1, g.CurrentAmmo, g.ReserveAmmo);
             }
             else
             {
